@@ -1,0 +1,18 @@
+<!--pages/history/history.wxml-->
+<view class="history-container">
+  <view wx:if="{{orderHistory.length === 0}}" class="empty">暂无历史订单</view>
+
+  <view wx:for="{{orderHistory}}" wx:key="index" class="order-card">
+    <view class="order-header">提交时间：{{item.time}}</view>
+    <view class="order-body">
+      <view wx:for="{{item.dishes}}" wx:key="index" class="dish-row">
+        <image class="dish-img" src="{{item.image}}" mode="aspectFill" />
+        <view class="dish-info">
+          <view class="dish-name">{{item.name}}</view>
+          <view class="dish-spicy">辣度：{{item.spicy}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="order-remark">备注：{{item.remark || '无'}}</view>
+  </view>
+</view>

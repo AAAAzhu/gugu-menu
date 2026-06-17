@@ -1,0 +1,14 @@
+<view class="confirm-container">
+  <view wx:for="{{selectedDishes}}" wx:key="index" class="confirm-card">
+    <image class="confirm-img" src="{{item.image}}" mode="aspectFill" />
+    <view class="confirm-info">
+      <view class="confirm-name">{{item.name}}</view>
+      <view class="confirm-spicy">辣度：{{item.spicy}}</view>
+      <button class="delete-btn" data-index="{{index}}" bindtap="removeDish">删除</button>
+    </view>
+  </view>
+
+  <textarea placeholder="备注：有什么要求尽管提，反正我不听(☄⊙ω⊙)☄" class="remark" bindinput="onInput"></textarea>
+
+  <button class="submit-btn" bindtap="submitOrder">提交圣旨</button>
+</view>

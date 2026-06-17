@@ -1,0 +1,6 @@
+<view class="success-container">
+  <image class="success-img" src="/images/success.jpg" mode="aspectFit" />
+  <view class="success-text">小二开工了~耐心等待</view>
+  <button class="back-btn" bindtap="goHome">返回首页</button>
+  <button class="history-btn" bindtap="goHistory">查看历史菜单</button>
+</view>

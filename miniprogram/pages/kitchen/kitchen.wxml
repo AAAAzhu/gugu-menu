@@ -1,0 +1,17 @@
+<view class="kitchen-container">
+  <view wx:if="{{orders.length === 0}}" class="empty">暂无订单</view>
+
+  <view wx:for="{{orders}}" wx:key="_id" class="order-card">
+    <view class="order-header">提交时间：{{item.time}}</view>
+    <view class="order-body">
+      <view wx:for="{{item.dishes}}" wx:key="index" class="dish-row">
+        <image class="dish-img" src="{{item.image}}" mode="aspectFill" />
+        <view class="dish-info">
+          <view class="dish-name">{{item.name}}</view>
+          <view class="dish-spicy">辣度：{{item.spicy}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="order-remark">备注：{{item.remark || '无'}}</view>
+  </view>
+</view>

@@ -1,0 +1,19 @@
+<view class="index-container">
+  <image class="dog-gif" src="/images/dog.gif" mode="aspectFit"></image>
+  <view class="welcome">Hi，这是我们相聚的第 {{days}} 天！</view>
+  <view class="button-row">
+    <button class="action-btn big-btn" bindtap="goMenu">
+      <view class="btn-content">
+        <image class="btn-icon-inline" src="/images/menu.gif" mode="aspectFit" />
+        <text>点菜</text>
+      </view>
+    </button>
+    <button class="action-btn big-btn" bindtap="goHistory">
+      <view class="btn-content">
+        <image class="btn-icon-inline second-icon" src="/images/hist.gif" mode="aspectFit" />
+        <text>历史</text>
+      </view>
+    </button>
+  </view>
+  <button wx:if="{{isAdmin}}" class="kitchen-btn" bindtap="goKitchen">进入后厨</button>
+</view>

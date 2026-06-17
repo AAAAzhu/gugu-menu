@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/menu/menu",
+    "pages/confirm/confirm",
+    "pages/order-success/order-success",
+    "pages/history/history",
+    "pages/kitchen/kitchen"
+  ],
+  "window": {
+    "navigationBarTitleText": "蓬哥食堂",
+    "navigationBarBackgroundColor": "#34c38f",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f7f7f7",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

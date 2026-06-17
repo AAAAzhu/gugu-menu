@@ -1,0 +1,33 @@
+<view class="menu-container">
+  <scroll-view class="category-list" scroll-y>
+    <view wx:for="{{categories}}" wx:key="*this" class="category-item" bindtap="selectCategory" data-category="{{item}}">
+      <view class="category-label {{selectedCategory === item ? 'active' : ''}}">{{item}}</view>
+    </view>
+  </scroll-view>
+
+  <scroll-view class="dish-list" scroll-y>
+    <view wx:for="{{filteredDishes}}" wx:key="id" class="dish-card">
+      <image class="dish-image" src="{{item.image}}" mode="aspectFill" />
+      <view class="dish-content">
+        <view class="dish-title">{{item.name}}</view>
+        <view class="dish-desc">{{item.desc}}</view>
+        <button class="eat-btn" bindtap="openSpicyPicker" data-dish="{{item}}">我想吃</button>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{showSpicyPicker}}" class="popup-mask">
+    <view class="popup-content">
+      <text class="popup-title">选择辣度：{{selectedDish.name}}</text>
+      <picker mode="selector" range="{{spicyLevels}}" bindchange="onSpicyChange">
+        <view class="picker-value">当前：{{selectedSpicy}}</view>
+      </picker>
+      <view class="popup-actions">
+        <button class="popup-btn confirm" bindtap="addDish">确认</button>
+        <button class="popup-btn cancel" bindtap="closePopup">取消</button>
+      </view>
+    </view>
+  </view>
+
+  <button class="confirm-btn" bindtap="goConfirm">查看菜单</button>
+</view>
